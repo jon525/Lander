@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lunar Lander Rescue - Vector Arcade</title>
+    <meta name="description"
+        content="A classic late-70s style vector arcade game. Rescue astronauts and land safely on the moon.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="scanlines"></div>
+
+        <!-- HUD -->
+        <div id="hud">
+            <div class="hud-item" id="fuel-display">FUEL: 0</div>
+            <div class="hud-item" id="velocity-display">V: 0.0 H: 0.0</div>
+            <div id="score-block">
+                <div class="hud-item" id="score-display">SCORE: 0</div>
+                <div class="hud-item" id="high-score-display">HI-SCORE: 0</div>
+            </div>
+            <div class="hud-item" id="rescue-display">RESCUED: 0</div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="controls">
+            <div class="control-btn" id="btn-left"><span>&larr;</span></div>
+            <div class="control-btn" id="btn-thrust"><span>THRUST</span></div>
+            <div class="control-btn" id="btn-right"><span>&rarr;</span></div>
+        </div>
+
+        <!-- Overlays -->
+        <div id="overlay" class="hidden">
+            <h1 id="message-title">CRASHED</h1>
+            <p id="message-subtitle">PRESS 'R' OR TAP TO RESTART</p>
+        </div>
+
+        <div id="attract-overlay">
+            <h1>LUNAR LANDER RESCUE</h1>
+            <p>TOUCH OR PRESS ANY KEY TO START</p>
+            <div id="instructions">
+                ARROW KEYS TO PILOT<br>
+                SAFE SPEED: V < 85 | H < 65<br>
+                    SAFE ANGLE: +/- 12&deg;
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,189 @@
+/* Lunar Lander Rescue - Vector Styles */
+:root {
+    --vector-color: #e8ffe8;
+    /* Soft phosphor white/green */
+    --glow-color: #88ff88;
+    /* Phosphor glow */
+    --bg-color: #000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    outline: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--vector-color);
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    touch-action: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+canvas {
+    display: block;
+    background: #000;
+    image-rendering: pixelated;
+}
+
+/* CRT Scanlines Effect - Subtle black lines */
+#scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent 50%,
+            rgba(0, 0, 0, 0.08) 50%);
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 1;
+}
+
+/* HUD Styling */
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 20;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.hud-item {
+    text-shadow: 0 0 10px var(--glow-color);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2px 8px;
+    margin-bottom: 4px;
+}
+
+#score-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Mobile Controls */
+#controls {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    z-index: 30;
+}
+
+.control-btn {
+    width: 90px;
+    height: 90px;
+    border: 1px solid var(--vector-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 10px var(--glow-color);
+    transition: transform 0.1s;
+    touch-action: none;
+}
+
+.control-btn:active {
+    background: rgba(136, 255, 136, 0.1);
+}
+
+.control-btn span {
+    font-size: 1.2rem;
+    pointer-events: none;
+}
+
+#btn-thrust {
+    width: 110px;
+    height: 110px;
+}
+
+/* Overlays */
+#overlay,
+#attract-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border: 1px solid var(--vector-color);
+    box-shadow: 0 0 30px var(--glow-color);
+    z-index: 100;
+    pointer-events: auto;
+}
+
+#overlay h1,
+#attract-overlay h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px var(--glow-color);
+}
+
+#instructions {
+    margin-top: 24px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (min-width: 1024px) {
+    #controls {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    #hud {
+        padding: 0 10px;
+        font-size: 0.8rem;
+    }
+
+    #overlay h1 {
+        font-size: 1.8rem;
+    }
+
+    .control-btn {
+        width: 70px;
+        height: 70px;
+    }
+
+    #btn-thrust {
+        width: 90px;
+        height: 90px;
+    }
+}
